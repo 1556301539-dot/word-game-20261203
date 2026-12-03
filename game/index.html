@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Cauldron — forge two words into one</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ START: the rules, the controls, the twist ============ -->
+  <section id="screen-start" class="screen">
+    <p class="eyebrow">A 90-SECOND WORD-FORGING SPRINT</p>
+    <h1>COMPOUND<br>CAULDRON</h1>
+    <p class="tagline">Two words go in. One real word comes out — if the pair is real.</p>
+    <div class="howto">
+      <div class="step"><span class="num">1</span><p><b>Pick two word cards</b> — click them, or press keys 1–8.</p></div>
+      <div class="step"><span class="num">2</span><p><b>Hit FORGE</b> (or press Enter). A real compound word scores; a fake pair fizzles and costs a spark.</p></div>
+      <div class="step"><span class="num">3</span><p><b>Chain forges</b> to multiply points. Forge a word that shares a word with your last forge for a LINK bonus.</p></div>
+    </div>
+    <p class="twist">THE TWIST — the cauldron only knows real English compounds: SUN + FLOWER = SUNFLOWER, but SUN + CAKE is just soup. 150+ recipes hide in the deck.</p>
+    <p class="controls">Mouse: click cards, then FORGE &nbsp;·&nbsp; Keys: 1–8 pick · Enter forge · H hint · M mute · R restart</p>
+    <button id="btn-start" class="big-btn">LIGHT THE CAULDRON</button>
+  </section>
+
+  <!-- ============ PLAY: cauldron, hand, recipe book ============ -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud">
+      <div class="hud-box"><span class="label">SCORE</span><span id="hud-score" class="value">0</span></div>
+      <div class="hud-box"><span class="label">TIME</span><span id="hud-time" class="value">90</span></div>
+      <div class="hud-box"><span class="label">SPARKS</span><span id="hud-sparks" class="value">●●●</span></div>
+      <div class="hud-box"><span class="label">CHAIN</span><span id="hud-chain" class="value">×1</span></div>
+      <button id="btn-mute" class="small-btn">SOUND ON</button>
+    </header>
+    <div class="play-area">
+      <div class="cauldron-zone">
+        <div id="cauldron" class="cauldron">
+          <div id="slot-a" class="slot">?</div>
+          <div class="plus">+</div>
+          <div id="slot-b" class="slot">?</div>
+        </div>
+        <button id="btn-forge" class="big-btn">FORGE</button>
+        <div id="message" class="message"><span class="msg-title">Welcome, Wordsmith.</span><span class="msg-text">Pick two cards and forge your first word.</span></div>
+        <div class="hint-row"><button id="btn-hint" class="small-btn">HINT (−25)</button><span id="hint-count">3 hints left</span></div>
+      </div>
+      <aside class="recipe-book">
+        <h2>RECIPE BOOK</h2>
+        <p id="recipe-empty">Nothing forged yet — your discoveries will bubble up here.</p>
+        <ol id="recipe-list"></ol>
+      </aside>
+    </div>
+    <div id="hand" class="hand"></div>
+    <p class="foot">Click two cards, then FORGE &nbsp;·&nbsp; 1–8 pick &nbsp;·&nbsp; Enter forge &nbsp;·&nbsp; H hint</p>
+  </section>
+
+  <!-- ============ END: score, stats, recipes ============ -->
+  <section id="screen-end" class="screen hidden">
+    <h1 id="end-title">TIME'S UP!</h1>
+    <p class="final-score"><span id="end-score">0</span><span class="label">POINTS</span></p>
+    <div class="stats">
+      <div><span id="stat-forged" class="stat-value">0</span><span class="label">WORDS FORGED</span></div>
+      <div><span id="stat-chain" class="stat-value">×0</span><span class="label">BEST CHAIN</span></div>
+      <div><span id="stat-longest" class="stat-value">—</span><span class="label">LONGEST WORD</span></div>
+    </div>
+    <div class="recipe-book end-book">
+      <h2>YOUR RECIPES</h2>
+      <ol id="end-recipe-list"></ol>
+    </div>
+    <button id="btn-again" class="big-btn">FORGE AGAIN</button>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
