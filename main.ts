@@ -1,10 +1,15 @@
-// Compound Cauldron, a make.fun word-game entry (Node 22, standard library
-// only): the game is this directory's game/ folder, plain static files a
-// desktop browser loads offline (game/index.html and its ES modules, no
-// library and no network request), and the program hands it in. It copies
-// game/ and screenshots/ from beside this file to /output and writes
-// /output/dossier.json, the summary the judge reads, with the vendored
-// make.fun library.
+// Compound Cauldron — CHAIN REACTION, a make.fun word-game entry (Node 22,
+// standard library only): a 90-second word-forging sprint where every
+// successful forge names the next one. Pick two word cards and forge a real
+// compound (SUN+FLOWER=SUNFLOWER); the forge then makes you pick one
+// ingredient as the catalyst the next forge must use, and each success in a
+// row raises the chain multiplier (LINK forges pay more, up to x3). Three
+// sparks, three hints, one cauldron order a round. The game is this
+// directory's game/ folder, plain static files a desktop browser loads
+// offline (game/index.html and its ES modules, no library and no network
+// request), and the program hands it in. It copies game/ and screenshots/
+// from beside this file to /output and writes /output/dossier.json, the
+// summary the judge reads, with the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
